@@ -1,0 +1,90 @@
+/* Bloom Specialty Coffee · estilos compartidos (portada y páginas legales) */
+@font-face{font-family:"Anton";src:url(fonts/anton-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Caveat";src:url(fonts/caveat-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Caveat";src:url(fonts/caveat-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Pinyon Script";src:url(fonts/pinyon-script-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+
+:root{
+  /* papel crema de su carta, verde oliva de sus titulares, tinta café y matcha de acento */
+  --paper:#F3EFE6;
+  --paper-2:#E9E3D5;
+  --ink:#2A211B;
+  --olive:#3F3D1E;
+  --matcha:#8DB33C;
+  --muted:#6B6356;
+  --line:#D6CEBC;
+  --tan:#E7C9A4;
+  --brown:#5A2E1A;
+  --display:"Anton","Arial Narrow",Impact,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --hand:"Caveat","Segoe Print",cursive;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --script:"Pinyon Script","Snell Roundhand",cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--matcha);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3{text-wrap:balance;margin:0}
+.display{font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--olive);line-height:.95;letter-spacing:.005em}
+.hand{font-family:var(--hand);font-weight:500}
+.kicker{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--olive);background:var(--olive);color:var(--paper);padding:12px 20px;border-radius:999px;font:500 15px var(--body);cursor:pointer;text-decoration:none;transition:transform .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--olive)}
+.btn.matcha{background:var(--matcha);border-color:var(--matcha);color:var(--ink)}
+.btn.light{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.btn.line-light{background:transparent;border-color:var(--paper);color:var(--paper)}
+.btn.sm{padding:8px 14px;font-size:14px}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* cabecera */
+nav.top{position:sticky;top:0;z-index:30;background:rgba(243,239,230,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:34px;height:auto}
+.wordmark{font-family:var(--serif);font-size:22px;letter-spacing:.32em;line-height:1;font-weight:500}
+.wordmark small{display:block;font-family:var(--body);font-size:8px;letter-spacing:.42em;margin-top:3px;color:var(--muted);font-weight:500}
+.navlinks{display:flex;gap:18px;margin-left:auto;font-size:14px;font-weight:500}
+.navlinks a{text-decoration:none;opacity:.8}
+.navlinks a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:920px){.navlinks{display:none}nav.top .btn{margin-left:auto}}
+
+/* pie */
+footer{background:var(--ink);color:#CFC6B6;padding:44px 0 110px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1fr;gap:28px;align-items:start}
+.fgrid b{color:var(--paper);display:block;margin-bottom:6px}
+.fgrid p{margin:0 0 6px;line-height:1.6}
+.fgrid a{color:var(--tan);text-decoration:none}
+.fgrid a:hover{text-decoration:underline}
+.flogo{width:120px;margin-bottom:10px}
+.fbottom{margin-top:28px;padding-top:18px;border-top:1px solid rgba(243,239,230,.15);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fbottom a{color:#CFC6B6}
+@media (min-width:921px){footer{padding-bottom:44px}}
+@media (max-width:920px){.fgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.fgrid{grid-template-columns:1fr}}
+
+/* páginas legales */
+.legal-page{padding:48px 0 72px}
+.legal-page .wrap{max-width:780px}
+.legal-page h1{font-size:clamp(40px,6vw,60px);margin-bottom:8px}
+.legal-page h2{font-family:var(--body);font-size:19px;font-weight:700;margin:32px 0 8px;color:var(--olive)}
+.legal-page p,.legal-page li{color:#3b332c}
+.legal-page table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.legal-page td,.legal-page th{overflow-wrap:anywhere}
+@media (max-width:600px){.legal-page table.wide,.legal-page table.wide tbody,.legal-page table.wide tr,.legal-page table.wide td,.legal-page table.wide th{display:block;width:100%}.legal-page table.wide tr:first-child{display:none}.legal-page table.wide tr{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}.legal-page table.wide td{border:0;border-bottom:1px dashed var(--line)}.legal-page table.wide td::before{content:attr(data-h);display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}}
+.legal-page td,.legal-page th{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+.legal-page .upd{color:var(--muted);font-size:14px}
